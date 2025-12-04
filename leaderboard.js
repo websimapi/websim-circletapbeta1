@@ -160,13 +160,25 @@ export async function submitScore(lastGameData, onSuccess, onError) {
         const currentUser = await window.websim.getCurrentUser();
 
         // Send highscore to parent via postMessage (for iframe embedding support)
+        console.log("[Iframe Debug] Checking environment:", {
+            inIframe: window.self !== window.top,
+            location: window.location.href,
+            referrer: document.referrer,
+            currentUser: currentUser
+        });
+
         if (window.self !== window.top) {
-            window.parent.postMessage({
+            const payload = {
                 userid: currentUser.id,
                 username: currentUser.username,
                 score: [gameDataForDb.level || 1, gameDataForDb.score || 0],
                 replay: videoUrl || gameDataForDb.replayDataUrl
-            }, '*');
+            };
+            
+            console.log("[Iframe Debug] Posting message to parent:", payload);
+            window.parent.postMessage(payload, '*');
+        } else {
+            console.log("[Iframe Debug] Not running in iframe, skipping postMessage.");
         }
 
         // Step 2: Prepare the score object
