@@ -147,15 +147,25 @@ export async function submitScore(lastGameData, onSuccess, onError) {
             }
         }
 
+        let videoUrl = null;
+        if (gameDataForDb.videoBlob) {
+            try {
+                const videoFile = new File([gameDataForDb.videoBlob], 'replay.webm', { type: 'video/webm' });
+                videoUrl = await window.websim.upload(videoFile);
+            } catch (videoError) {
+                console.warn("Error uploading replay video:", videoError);
+            }
+        }
+
         const currentUser = await window.websim.getCurrentUser();
 
         // Send highscore to parent via postMessage (for iframe embedding support)
-        if (window.parent) {
+        if (window.self !== window.top) {
             window.parent.postMessage({
                 userid: currentUser.id,
                 username: currentUser.username,
                 score: [gameDataForDb.level || 1, gameDataForDb.score || 0],
-                replay: gameDataForDb.replayDataUrl
+                replay: videoUrl || gameDataForDb.replayDataUrl
             }, '*');
         }
 
