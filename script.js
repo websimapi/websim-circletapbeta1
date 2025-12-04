@@ -373,36 +373,4 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial setup
     game.reset();
     migrateUserScores();
-
-    // Hide any DIVs that were appended before our main game container
-    // when running as an external iframe embed.
-    (function hidePrecedingWrapperDivsIfEmbedded() {
-        const inIframe = window.self !== window.top;
-        const urlParams = new URLSearchParams(window.location.search);
-        const isNativeViewer = urlParams.has('__websim_origin') || document.referrer === 'https://websim.com/';
-        const isExternalEmbed = inIframe && !isNativeViewer;
-
-        const gameContainer = document.getElementById('game-container');
-
-        console.log('[Iframe Debug] hidePrecedingWrapperDivsIfEmbedded', {
-            inIframe,
-            isNativeViewer,
-            isExternalEmbed,
-            location: window.location.href,
-            referrer: document.referrer,
-            gameContainerExists: !!gameContainer
-        });
-
-        if (!isExternalEmbed || !gameContainer) return;
-
-        const bodyChildren = Array.from(document.body.children);
-        for (const child of bodyChildren) {
-            if (child === gameContainer) break;
-            // Only hide the specific wrapper DIV that hosts a shadow root
-            if (child.tagName === 'DIV' && child.shadowRoot) {
-                console.log('[Iframe Debug] Hiding preceding shadow-root DIV wrapper:', child);
-                child.style.display = 'none';
-            }
-        }
-    })();
 });

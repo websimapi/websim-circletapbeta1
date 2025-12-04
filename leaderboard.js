@@ -149,46 +149,14 @@ export async function submitScore(lastGameData, onSuccess, onError) {
 
         const currentUser = await window.websim.getCurrentUser();
 
-        // Check if we are in an external embed scenario (iframe AND not the native Websim viewer)
-        // We check for __websim_origin param or websim.com referrer to identify native viewer
-        const inIframe = window.self !== window.top;
-        const urlParams = new URLSearchParams(window.location.search);
-        const isNativeViewer = urlParams.has('__websim_origin') || document.referrer === 'https://websim.com/';
-        const isExternalEmbed = inIframe && !isNativeViewer;
-
-        console.log("[Iframe Debug] Checking environment:", {
-            inIframe,
-            isNativeViewer,
-            location: window.location.href,
-            referrer: document.referrer,
-            currentUser: currentUser
-        });
-
-        let videoUrl = null;
-
-        if (isExternalEmbed) {
-            // Only upload video blob if we are in an external embed that needs it for postMessage
-            if (gameDataForDb.videoBlob) {
-                try {
-                    console.log("Uploading replay video for external embed...");
-                    const videoFile = new File([gameDataForDb.videoBlob], 'replay.webm', { type: 'video/webm' });
-                    videoUrl = await window.websim.upload(videoFile);
-                } catch (videoError) {
-                    console.warn("Error uploading replay video:", videoError);
-                }
-            }
-
-            const payload = {
+        // Send highscore to parent via postMessage (for iframe embedding support)
+        if (window.parent) {
+            window.parent.postMessage({
                 userid: currentUser.id,
                 username: currentUser.username,
                 score: [gameDataForDb.level || 1, gameDataForDb.score || 0],
-                replay: videoUrl || gameDataForDb.replayDataUrl
-            };
-            
-            console.log("[Iframe Debug] Posting message to parent:", payload);
-            window.parent.postMessage(payload, '*');
-        } else {
-            console.log("[Iframe Debug] Native Websim viewer or not in iframe, skipping video upload and postMessage.");
+                replay: gameDataForDb.replayDataUrl
+            }, '*');
         }
 
         // Step 2: Prepare the score object

@@ -136,29 +136,6 @@ export class Game {
             colors: this.colors,
         };
 
-        // Start recording
-        try {
-            const stream = this.canvas.captureStream(30);
-            const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') 
-                ? 'video/webm;codecs=vp9' 
-                : 'video/webm';
-            
-            this.mediaRecorder = new MediaRecorder(stream, { mimeType });
-            this.recordedChunks = [];
-            this.mediaRecorder.ondataavailable = (e) => {
-                if (e.data.size > 0) this.recordedChunks.push(e.data);
-            };
-            this.mediaRecorder.onstop = () => {
-                const blob = new Blob(this.recordedChunks, { type: 'video/webm' });
-                if (this.lastGameData) {
-                    this.lastGameData.videoBlob = blob;
-                }
-            };
-            this.mediaRecorder.start();
-        } catch (e) {
-            console.warn("MediaRecorder setup failed:", e);
-        }
-
         this.lastFrameTime = performance.now();
         if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
         this.animationFrameId = requestAnimationFrame((t) => this.gameLoop(t));
@@ -172,10 +149,6 @@ export class Game {
         this.gameState = 'gameover';
         
         if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
-
-        if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
-            this.mediaRecorder.stop();
-        }
         
         this.replayFrames.push({
             angle: this.angle,
