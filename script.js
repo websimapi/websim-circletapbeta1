@@ -398,8 +398,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const bodyChildren = Array.from(document.body.children);
         for (const child of bodyChildren) {
             if (child === gameContainer) break;
-            if (child.tagName === 'DIV') {
-                console.log('[Iframe Debug] Hiding preceding DIV wrapper:', child);
+            // Only hide the specific wrapper DIV that hosts a shadow root
+            if (child.tagName === 'DIV' && child.shadowRoot) {
+                console.log('[Iframe Debug] Hiding preceding shadow-root DIV wrapper:', child);
                 child.style.display = 'none';
             }
         }
