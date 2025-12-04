@@ -347,44 +347,19 @@ const EndScreenOverlay = ({ score, level, user, isGameOver, prefetchedAvatarUrl 
     }
   });
   const opacity = interpolate(frame, [0, 15], [0, 1]);
-  const finalScoreText = `Final Score: ${score}`;
-  const finalLevelText = `Level: ${level}`;
-  return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { padding: "20px", fontFamily: "Arial, sans-serif", color: "white", opacity }, children: [
-    user && /* @__PURE__ */ jsxDEV("div", { style: { position: "absolute", top: "20px", left: "20px", display: "flex", alignItems: "center", gap: "10px", transform: `scale(${scaleIn})` }, children: [
-      /* @__PURE__ */ jsxDEV(Avatar, { user, prefetchedAvatarUrl }, void 0, false, {
-        fileName: "<stdin>",
-        lineNumber: 292,
-        columnNumber: 21
-      }),
-      /* @__PURE__ */ jsxDEV("span", { style: { fontSize: "24px", fontWeight: "bold", textShadow: "2px 2px 4px #000" }, children: user.username }, void 0, false, {
-        fileName: "<stdin>",
-        lineNumber: 293,
-        columnNumber: 21
-      })
-    ] }, void 0, true, {
-      fileName: "<stdin>",
-      lineNumber: 291,
-      columnNumber: 18
-    }),
-    /* @__PURE__ */ jsxDEV("div", { style: { position: "absolute", top: "30px", right: "20px", fontSize: "24px", fontWeight: "bold", textShadow: "2px 2px 4px #000", transform: `scale(${scaleIn})`, textAlign: "right" }, children: [
-      /* @__PURE__ */ jsxDEV("div", { children: finalScoreText }, void 0, false, {
-        fileName: "<stdin>",
-        lineNumber: 300,
-        columnNumber: 17
-      }),
-      /* @__PURE__ */ jsxDEV("div", { children: finalLevelText }, void 0, false, {
-        fileName: "<stdin>",
-        lineNumber: 301,
-        columnNumber: 17
-      })
-    ] }, void 0, true, {
-      fileName: "<stdin>",
-      lineNumber: 299,
-      columnNumber: 13
-    })
-  ] }, void 0, true, {
+  return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { justifyContent: "center", alignItems: "center", fontFamily: "Arial, sans-serif", color: "white", opacity }, children: /* @__PURE__ */ jsxDEV("div", { style: {
+    fontSize: "60px",
+    fontWeight: "bold",
+    color: "#e94560",
+    textShadow: "0 0 20px rgba(0,0,0,0.8)",
+    transform: `scale(${scaleIn})`
+  }, children: "GAME OVER" }, void 0, false, {
     fileName: "<stdin>",
-    lineNumber: 288,
+    lineNumber: 291,
+    columnNumber: 14
+  }) }, void 0, false, {
+    fileName: "<stdin>",
+    lineNumber: 290,
     columnNumber: 9
   });
 };
@@ -394,7 +369,7 @@ const ReplayComposition = ({ replayData, prefetchedAvatarUrl }) => {
   if (!replayData || !replayData.frames || replayData.frames.length < 2) {
     return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { backgroundColor: "#1a1a2e", color: "white", justifyContent: "center", alignItems: "center" }, children: "Loading replay..." }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 312,
+      lineNumber: 309,
       columnNumber: 16
     });
   }
@@ -440,7 +415,7 @@ const ReplayComposition = ({ replayData, prefetchedAvatarUrl }) => {
   return /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { backgroundColor: "#1a1a2e" }, children: [
     /* @__PURE__ */ jsxDEV(StarfieldBackground, {}, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 370,
+      lineNumber: 367,
       columnNumber: 13
     }),
     !showEndScreen && /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { top: "5vh", justifyContent: "flex-start", alignItems: "center" }, children: /* @__PURE__ */ jsxDEV("div", { style: { fontSize: "clamp(1.5rem, 5vw, 2.5rem)", fontWeight: "bold", color: config.colors.fail.trim(), fontFamily: "Arial, sans-serif" }, children: [
@@ -448,46 +423,46 @@ const ReplayComposition = ({ replayData, prefetchedAvatarUrl }) => {
       score
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 375,
+      lineNumber: 372,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 374,
+      lineNumber: 371,
       columnNumber: 17
     }),
     /* @__PURE__ */ jsxDEV(AbsoluteFill, { style: { justifyContent: "center", alignItems: "center" }, children: [
       /* @__PURE__ */ jsxDEV(LevelDisplay, { level, isVisible: !showEndScreen || isDuringEndScreen }, `level-${level}`, false, {
         fileName: "<stdin>",
-        lineNumber: 383,
+        lineNumber: 380,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { style: { width: "90%", height: "auto", aspectRatio: "1 / 1" }, children: /* @__PURE__ */ jsxDEV(GameCanvas, { frameData: currentFrameData, config }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 385,
+        lineNumber: 382,
         columnNumber: 21
       }) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 384,
+        lineNumber: 381,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 382,
+      lineNumber: 379,
       columnNumber: 13
     }),
     showEndScreen && /* @__PURE__ */ jsxDEV(EndScreenOverlay, { score, level, user: currentUser, isGameOver, prefetchedAvatarUrl }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 390,
+      lineNumber: 387,
       columnNumber: 32
     }),
     /* @__PURE__ */ jsxDEV(Audio, { src: "/Infinite Orbit - Track 1 (Extended 2) - Sonauto.ogg", volume: musicVolume, loop: true }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 393,
+      lineNumber: 390,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV(Audio, { src: "/start_sound.mp3", volume: 0.5 }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 394,
+      lineNumber: 391,
       columnNumber: 13
     }),
     successFrames.map((f, i) => {
@@ -495,11 +470,11 @@ const ReplayComposition = ({ replayData, prefetchedAvatarUrl }) => {
       if (frameForAudio < gameEndFrame) {
         return /* @__PURE__ */ jsxDEV(Sequence, { from: frameForAudio, children: /* @__PURE__ */ jsxDEV(Audio, { src: "/success.mp3" }, void 0, false, {
           fileName: "<stdin>",
-          lineNumber: 402,
+          lineNumber: 399,
           columnNumber: 25
         }) }, `success-${i}`, false, {
           fileName: "<stdin>",
-          lineNumber: 401,
+          lineNumber: 398,
           columnNumber: 22
         });
       }
@@ -507,16 +482,16 @@ const ReplayComposition = ({ replayData, prefetchedAvatarUrl }) => {
     }),
     isGameOver && /* @__PURE__ */ jsxDEV(Sequence, { from: gameEndFrame - 1, children: /* @__PURE__ */ jsxDEV(Audio, { src: "/fail.mp3" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 411,
+      lineNumber: 408,
       columnNumber: 21
     }) }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 410,
+      lineNumber: 407,
       columnNumber: 17
     })
   ] }, void 0, true, {
     fileName: "<stdin>",
-    lineNumber: 369,
+    lineNumber: 366,
     columnNumber: 9
   });
 };

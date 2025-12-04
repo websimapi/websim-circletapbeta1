@@ -56,10 +56,24 @@ export class Game {
         this.currentColorHsl = hsl(getHslStringForLevel(1));
         this.targetColorHsl = hsl(getHslStringForLevel(1));
         this.lastGameData = {};
+        this.currentUser = null;
+        this.avatarImage = null;
 
         this.onGameOver = null;
         this.onScoreUpdate = null;
         this.onLevelUp = null;
+    }
+
+    setCurrentUser(user) {
+        this.currentUser = user;
+        if (user && user.avatar_url) {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = user.avatar_url;
+            img.onload = () => {
+                this.avatarImage = img;
+            };
+        }
     }
 
     resizeCanvas() {
@@ -95,6 +109,11 @@ export class Game {
         this.radius = this.size * 0.4;
         this.lineWidth = this.size * difficulties[this.currentDifficulty].trackWidthFactor;
         
+        // Font setup for canvas drawing
+        this.ctx.font = "bold 40px Arial";
+        this.ctx.textAlign = "center";
+        this.ctx.textBaseline = "middle";
+
         if (this.gameState !== 'playing') {
             this.draw();
         }
@@ -243,6 +262,50 @@ export class Game {
 
     draw() {
         this.ctx.clearRect(0, 0, this.size, this.size);
+
+        // Draw UI elements on canvas for the recording (Score, Level, Avatar)
+        // These will be behind the DOM UI but captured in the video.
+        this.ctx.save();
+        
+        // 1. Level in Center (faded)
+        this.ctx.font = `bold ${this.size * 0.4}px Arial`;
+        this.ctx.fillStyle = 'rgba(220, 220, 220, 0.1)'; // Very subtle on canvas to avoid clashing too much
+        this.ctx.textAlign = 'center';
+        this.ctx.textBaseline = 'middle';
+        this.ctx.fillText(this.level, this.size / 2, this.size / 2);
+
+        // 2. Score Top Right
+        this.ctx.font = "bold 30px Arial";
+        this.ctx.fillStyle = "white";
+        this.ctx.textAlign = "right";
+        this.ctx.textBaseline = "top";
+        this.ctx.shadowColor = "rgba(0,0,0,0.5)";
+        this.ctx.shadowBlur = 4;
+        this.ctx.fillText(this.score, this.size - 20, 20);
+
+        // 3. Avatar Top Left
+        if (this.avatarImage) {
+            this.ctx.save();
+            this.ctx.beginPath();
+            this.ctx.arc(40, 40, 20, 0, Math.PI * 2, true);
+            this.ctx.closePath();
+            this.ctx.clip();
+            this.ctx.drawImage(this.avatarImage, 20, 20, 40, 40);
+            this.ctx.restore();
+        } else if (this.currentUser) {
+            // Fallback circle with initial
+            this.ctx.beginPath();
+            this.ctx.arc(40, 40, 20, 0, Math.PI * 2);
+            this.ctx.fillStyle = "#4a4a6a";
+            this.ctx.fill();
+            this.ctx.fillStyle = "white";
+            this.ctx.font = "bold 20px Arial";
+            this.ctx.textAlign = "center";
+            this.ctx.textBaseline = "middle";
+            this.ctx.fillText(this.currentUser.username.charAt(0).toUpperCase(), 40, 40);
+        }
+
+        this.ctx.restore();
 
         const audioData = getAudioData();
         let pulseAmount = 0;

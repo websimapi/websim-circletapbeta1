@@ -69,6 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Initialize current user
+    window.websim.getCurrentUser().then(user => {
+        currentUser = user;
+        game.setCurrentUser(user);
+    }).catch(err => console.error("Error getting user:", err));
+
     // Restart button
     elements.restartBtn.addEventListener('click', () => {
         ui.clearTimeouts(); // Clear any pending timeouts from the previous game over screen
