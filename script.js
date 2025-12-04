@@ -5,6 +5,29 @@ import { showReplay, hideReplay } from './replay.js';
 import { playBackgroundMusic, fadeInMusic, fadeOutMusic } from './audio.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Cleanup extraneous injected divs to prevent UI overlays
+    const cleanupInjectedUI = () => {
+        const allowedIds = ['game-container', 'replay-container', 'leaderboard-view'];
+        Array.from(document.body.children).forEach(child => {
+            if (child.tagName === 'DIV' && !allowedIds.includes(child.id)) {
+                child.style.display = 'none';
+            }
+        });
+    };
+
+    // Run immediately
+    cleanupInjectedUI();
+
+    // Run 5 times at 200ms intervals to catch async injections
+    let cleanupCount = 0;
+    const cleanupInterval = setInterval(() => {
+        cleanupInjectedUI();
+        cleanupCount++;
+        if (cleanupCount >= 5) {
+            clearInterval(cleanupInterval);
+        }
+    }, 200);
+
     const canvas = document.getElementById('game-canvas');
     let hasInteracted = false;
 
