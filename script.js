@@ -69,12 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Initialize current user
-    window.websim.getCurrentUser().then(user => {
-        currentUser = user;
-        game.setCurrentUser(user);
-    }).catch(err => console.error("Error getting user:", err));
-
     // Restart button
     elements.restartBtn.addEventListener('click', () => {
         ui.clearTimeouts(); // Clear any pending timeouts from the previous game over screen
@@ -379,4 +373,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial setup
     game.reset();
     migrateUserScores();
+
+    // Hide any DIVs that were appended before our main game container
+    // when running as an external iframe embed.
+    (function hidePrecedingWrapperDivsIfEmbedded() {
+        const inIframe = window.self !== window.top;
+        const urlParams = new URLSearchParams(window.location.search);
+        const isNativeViewer = urlParams.has('__websim_origin') || document.referrer === 'https://websim.com/';
+        const isExternalEmbed = inIframe && !isNativeViewer;
+
+        const gameContainer = document.getElementById('game-container');
+
+        console.log('[Iframe Debug] hidePrecedingWrapperDivsIfEmbedded', {
+            inIframe,
+            isNativeViewer,
+            isExternalEmbed,
+            location: window.location.href,
+            referrer: document.referrer,
+            gameContainerExists: !!gameContainer
+        });
+
+        if (!isExternalEmbed || !gameContainer) return;
+
+        const bodyChildren = Array.from(document.body.children);
+        for (const child of bodyChildren) {
+            if (child === gameContainer) break;
+            if (child.tagName === 'DIV') {
+                console.log('[Iframe Debug] Hiding preceding DIV wrapper:', child);
+                child.style.display = 'none';
+            }
+        }
+    })();
 });
